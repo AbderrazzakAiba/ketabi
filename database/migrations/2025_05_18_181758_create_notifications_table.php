@@ -11,10 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasTable('notifications')) {
+            return;
+        }
+
         Schema::create('notifications', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('sender_id')->nullable()->constrained('users')->onDelete('SET NULL');
-            $table->foreignId('recipient_id')->nullable()->constrained('users')->onDelete('SET NULL');
+            $table->foreignId('sender_id')->nullable()->constrained('users', 'id_User')->onDelete('SET NULL');
+            $table->foreignId('recipient_id')->nullable()->constrained('users', 'id_User')->onDelete('SET NULL');
             $table->text('message');
             $table->timestamp('created_at')->useCurrent();
         });

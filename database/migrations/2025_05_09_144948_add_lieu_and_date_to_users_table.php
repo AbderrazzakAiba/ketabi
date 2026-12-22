@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasColumn('users', 'lieu_de_naissance')) {
+            return;
+        }
+
         Schema::table('users', function (Blueprint $table) {
             $table->string('lieu_de_naissance')->nullable()->after('city');
             $table->date('date_de_naissance')->nullable()->after('lieu_de_naissance');

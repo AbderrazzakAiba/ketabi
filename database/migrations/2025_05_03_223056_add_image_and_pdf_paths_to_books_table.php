@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasColumn('books', 'image_path')) {
+            return;
+        }
+
         Schema::table('books', function (Blueprint $table) {
             $table->string('image_path')->nullable()->after('id_editor');
             $table->string('pdf_path')->nullable()->after('image_path');

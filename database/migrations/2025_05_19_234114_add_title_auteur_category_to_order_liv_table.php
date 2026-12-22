@@ -12,7 +12,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('order_liv', function (Blueprint $table) {
-            $table->integer('id_User')->unsigned()->nullable();
             $table->string('title')->nullable();
             $table->string('auteur')->nullable();
             $table->string('category')->nullable();

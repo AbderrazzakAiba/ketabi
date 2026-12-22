@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasColumn('borrows', 'original_due_date')) {
+            return;
+        }
+
         Schema::table('borrows', function (Blueprint $table) {
             $table->timestamp('original_due_date')->nullable();
         });
